@@ -1,0 +1,43 @@
+{
+  "name": "litellm_ha",
+  "version": "1.0.0",
+  "description": "AWS CDK deployment for LiteLLM High Availability Architecture",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "test": "jest",
+    "cdk": "cdk",
+    "bootstrap": "cdk bootstrap",
+    "synth": "cdk synth",
+    "synth:dev": "cdk synth -c environment=development",
+    "synth:prod": "cdk synth -c environment=production",
+    "deploy": "cdk deploy --all --require-approval never",
+    "deploy:dev": "cdk deploy --all -c environment=development --require-approval never",
+    "deploy:prod": "cdk deploy --all -c environment=production --require-approval broadening",
+    "deploy:network": "cdk deploy LiteLLM-HA-Network",
+    "deploy:data": "cdk deploy LiteLLM-HA-Postgres LiteLLM-HA-Redis",
+    "deploy:ecs": "cdk deploy LiteLLM-HA-ECS",
+    "destroy": "cdk destroy --all",
+    "destroy:dev": "cdk destroy --all -c environment=development",
+    "destroy:prod": "cdk destroy --all -c environment=production",
+    "diff": "cdk diff",
+    "diff:dev": "cdk diff -c environment=development",
+    "diff:prod": "cdk diff -c environment=production",
+    "list": "cdk list",
+    "clean": "rm -rf cdk.out dist"
+  },
+  "keywords": ["aws", "cdk", "litellm", "ecs", "fargate", "aurora", "elasticache"],
+  "author": "DevOps Team",
+  "license": "MIT",
+  "dependencies": {
+    "aws-cdk-lib": "^2.211.0",
+    "constructs": "^10.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.2.1",
+    "aws-cdk": "^2.1024.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  }
+}
